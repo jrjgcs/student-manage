@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student.mapper.UserMapper">
+    <!-- 通用结果映射 -->
+    <resultMap id="UserResultMap" type="User">
+        <id column="user_id" property="userId"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="role_id" property="roleId"/>
+        <result column="user_status" property="userStatus"/>
+        <result column="role_name" property="roleName"/>
+    </resultMap>
+
+    <!-- 根据用户名查询 -->
+    <select id="selectByUsername" resultMap="UserResultMap">
+        SELECT u.*, r.role_name
+        FROM sys_user u
+                 LEFT JOIN sys_role r ON u.role_id = r.role_id
+        WHERE u.username = #{username}
+    </select>
+
+    <!-- 查询所有用户（关联角色） -->
+    <select id="listUserWithRole" resultMap="UserResultMap">
+        SELECT u.*, r.role_name
+        FROM sys_user u
+                 LEFT JOIN sys_role r ON u.role_id = r.role_id
+    </select>
+
+    <!-- 新增用户 -->
+    <insert id="insert" parameterType="User">
+        INSERT INTO sys_user (username, password, role_id, user_status)
+        VALUES (#{username}, #{password}, #{roleId}, #{userStatus})
+    </insert>
+
+    <!-- 修改用户 -->
+    <update id="update" parameterType="User">
+        UPDATE sys_user
+        SET username=#{username}, password=#{password}, role_id=#{roleId}, user_status=#{userStatus}
+        WHERE user_id=#{userId}
+    </update>
+
+    <!-- 删除用户 -->
+    <delete id="deleteById">
+        DELETE FROM sys_user WHERE user_id=#{userId}
+    </delete>
+
+    <!-- 根据ID查询 -->
+    <select id="selectById" resultMap="UserResultMap">
+        SELECT * FROM sys_user WHERE user_id=#{userId}
+    </select>
+</mapper>

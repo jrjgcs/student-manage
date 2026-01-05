@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student.mapper.MajorMapper">
+    <resultMap id="MajorResultMap" type="Major">
+        <id column="major_id" property="majorId"/>
+        <result column="major_name" property="majorName"/>
+    </resultMap>
+
+    <!-- 查询所有专业 -->
+    <select id="listAll" resultMap="MajorResultMap">
+        SELECT * FROM major
+    </select>
+
+    <!-- 新增专业 -->
+    <insert id="insert" parameterType="Major">
+        INSERT INTO major (major_name) VALUES (#{majorName})
+    </insert>
+
+    <!-- 修改专业 -->
+    <update id="update" parameterType="Major">
+        UPDATE major SET major_name=#{majorName} WHERE major_id=#{majorId}
+    </update>
+
+    <!-- 删除专业 -->
+    <delete id="deleteById">
+        DELETE FROM major WHERE major_id=#{majorId}
+    </delete>
+
+    <!-- 根据ID查询 -->
+    <select id="selectById" resultMap="MajorResultMap">
+        SELECT * FROM major WHERE major_id=#{majorId}
+    </select>
+</mapper>

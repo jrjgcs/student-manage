@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <!-- 1. 加载外部数据源配置文件（解决${}占位符问题） -->
+    <properties resource="jdbc.properties">
+        <!-- 可选：默认值，防止配置文件缺失 -->
+        <property name="jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+        <property name="jdbc.url" value="jdbc:mysql://localhost:3306/student_management?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;allowPublicKeyRetrieval=true"/>
+        <property name="jdbc.username" value="root"/>
+        <property name="jdbc.password" value="你的数据库密码"/>
+    </properties>
+
+    <!-- 2. 全局设置（必须在properties之后、typeAliases之前） -->
+    <settings>
+        <!-- 下划线转驼峰（数据库字段user_name → 实体类userName） -->
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+        <!-- 打印SQL日志（方便调试） -->
+        <setting name="logImpl" value="STDOUT_LOGGING"/>
+        <!-- 可选：开启延迟加载 -->
+        <setting name="lazyLoadingEnabled" value="true"/>
+    </settings>
+
+    <!-- 3. 类型别名（必须在settings之后、environments之前） -->
+    <typeAliases>
+        <!-- 给com.student.entity包下所有实体类起别名（如User实体→别名user） -->
+        <package name="com.student.entity"/>
+    </typeAliases>
+
+    <!-- 4. 环境配置（必须在typeAliases之后、mappers之前） -->
+    <environments default="development">
+        <environment id="development">
+            <transactionManager type="JDBC"/> <!-- 事务管理器：JDBC原生事务 -->
+            <dataSource type="POOLED"> <!-- 数据源：连接池 -->
+                <property name="driver" value="${jdbc.driver}"/>
+                <property name="url" value="${jdbc.url}"/>
+                <property name="username" value="${jdbc.username}"/>
+                <property name="password" value="${jdbc.password}"/>
+            </dataSource>
+        </environment>
+    </environments>
+
+    <!-- 5. 映射器（必须在最后） -->
+    <mappers>
+        <!-- 加载mapper文件（路径对应resources目录下的结构） -->
+        <mapper resource="mybatis/mapper/UserMapper.xml"/>
+        <mapper resource="mybatis/mapper/RoleMapper.xml"/>
+        <mapper resource="mybatis/mapper/MajorMapper.xml"/>
+        <mapper resource="mybatis/mapper/StudentMapper.xml"/>
+        <!-- 可选：如果mapper接口和xml文件同包，可直接扫包
+        <package name="com.student.mapper"/>
+        -->
+    </mappers>
+</configuration>
